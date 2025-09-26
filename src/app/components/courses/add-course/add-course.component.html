@@ -1,0 +1,82 @@
+<div class="modal d-block" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between">
+        <h5 class="modal-title">Modal title</h5>
+        <button
+          type="button"
+          class="close btn-outline-dark btn"
+          data-dismiss="modal"
+          aria-label="Close"
+          (click)="hideForm()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+  
+          <!-- Course Title -->
+          <div class="mb-3">
+            <label for="courseTitle" class="form-label">Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="courseTitle"
+              placeholder="Enter course title"
+            />
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="courseDescription" class="form-label"
+              >Description</label
+            >
+            <textarea
+              class="form-control"
+              id="courseDescription"
+              rows="3"
+              placeholder="Enter course description"
+            ></textarea>
+          </div>
+
+          <!-- Image URL -->
+          <div class="mb-3">
+            <label for="courseImage" class="form-label">Image URL</label>
+            <input
+              type="file"
+              class="form-control"
+              id="courseImage"
+              placeholder="Enter image URL"
+            />
+          </div>
+
+          <!-- Author -->
+          <div class="mb-3">
+            <label for="courseAuthor" class="form-label">Author</label>
+            <input
+              type="text"
+              class="form-control"
+              id="courseAuthor"
+              placeholder="Enter author name"
+            />
+          </div>
+
+          <!-- Price -->
+          <div class="mb-3">
+            <label for="coursePrice" class="form-label">Price</label>
+            <input
+              type="text"
+              class="form-control"
+              id="coursePrice"
+              placeholder="Enter course price"
+            />
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary">Create Course</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

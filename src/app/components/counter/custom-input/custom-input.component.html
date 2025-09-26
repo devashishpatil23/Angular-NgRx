@@ -1,0 +1,26 @@
+<div>
+  <button (click)="onShowEle()" class="btn btn-dark mb-2">
+    {{ (showEle$ | async) ? "hide" : "show" }}
+  </button>
+</div>
+
+@if(showEle$ | async){
+<div class="input-group mb-3 mx-auto" style="max-width: 300px">
+  <input
+    type="number"
+    [(ngModel)]="customValue"
+    id="numberInput"
+    class="form-control"
+    placeholder="Enter number"
+  />
+  <button
+    (click)="onIncrementByValue()"
+    class="btn btn-primary"
+    type="button"
+    id="incrementBtn"
+  >
+    Increment By
+  </button>
+</div>
+
+}
