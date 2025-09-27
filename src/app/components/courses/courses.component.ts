@@ -4,10 +4,10 @@ import { ICourse } from '../../models/courses.model';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../store/app.state';
 import { Observable } from 'rxjs';
-import { getCourses, showForm } from './state/courses.selector';
+import { getCourses, getShowForm } from './state/courses.selector';
 import { AsyncPipe } from '@angular/common';
 import { AddCourseComponent } from './add-course/add-course.component';
-import { showFrom } from './state/courses.actions';
+import { setEditMode, showFrom } from './state/courses.actions';
 
 @Component({
   selector: 'app-courses',
@@ -21,10 +21,11 @@ export class CoursesComponent implements OnInit {
   store = inject(Store<AppState>);
   ngOnInit() {
     this.courses$ = this.store.select(getCourses);
-    this.showForm$ = this.store.select(showForm);
+    this.showForm$ = this.store.select(getShowForm);
   }
 
   showCreateForm() {
+    this.store.dispatch(setEditMode({ value: false }));
     this.store.dispatch(showFrom({ value: true }));
   }
 }

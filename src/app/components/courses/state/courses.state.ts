@@ -3,6 +3,8 @@ import { ICourse } from '../../../models/courses.model';
 export interface CoursesState {
   courses: ICourse[];
   showForm: boolean;
+  isEditMode: boolean;
+  selectedCourse: ICourse | null;
 }
 
 export const initialState: CoursesState = {
@@ -33,4 +35,6 @@ export const initialState: CoursesState = {
     },
   ],
   showForm: false,
+  isEditMode: false,
+  selectedCourse: null,
 };

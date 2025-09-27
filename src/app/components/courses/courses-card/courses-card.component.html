@@ -13,8 +13,12 @@
   <div class="card-footer bg-white border-top-0">
     <div class="btn-group w-100" role="group">
       <button class="btn btn-outline-primary btn-sm">View</button>
-      <button class="btn btn-outline-dark btn-sm">Edit</button>
-      <button class="btn btn-outline-danger btn-sm">Delete</button>
+      <button (click)="onCourseEdit()" class="btn btn-outline-dark btn-sm">
+        Edit
+      </button>
+      <button (click)="onDeleteCourse()" class="btn btn-outline-danger btn-sm">
+        Delete
+      </button>
     </div>
   </div>
 </div>

@@ -2,7 +2,9 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header d-flex justify-content-between">
-        <h5 class="modal-title">Modal title</h5>
+        <h5 class="modal-title">
+          {{ editMode ? "Edit Course" : "Create New Course" }}
+        </h5>
         <button
           type="button"
           class="close btn-outline-dark btn"
@@ -14,8 +16,7 @@
         </button>
       </div>
       <div class="modal-body">
-        <form>
-  
+        <form [formGroup]="courseForm" (ngSubmit)="onSubmitForm()">
           <!-- Course Title -->
           <div class="mb-3">
             <label for="courseTitle" class="form-label">Title</label>
@@ -24,7 +25,12 @@
               class="form-control"
               id="courseTitle"
               placeholder="Enter course title"
+              formControlName="title"
             />
+            <app-error-message
+              [control]="courseForm.get('title')"
+              [fieldName]="'title'"
+            ></app-error-message>
           </div>
 
           <!-- Description -->
@@ -37,7 +43,12 @@
               id="courseDescription"
               rows="3"
               placeholder="Enter course description"
+              formControlName="description"
             ></textarea>
+            <app-error-message
+              [control]="courseForm.get('description')"
+              [fieldName]="'description'"
+            ></app-error-message>
           </div>
 
           <!-- Image URL -->
@@ -48,7 +59,12 @@
               class="form-control"
               id="courseImage"
               placeholder="Enter image URL"
+              formControlName="image"
             />
+            <app-error-message
+              [control]="courseForm.get('image')"
+              [fieldName]="'image'"
+            ></app-error-message>
           </div>
 
           <!-- Author -->
@@ -59,7 +75,12 @@
               class="form-control"
               id="courseAuthor"
               placeholder="Enter author name"
+              formControlName="author"
             />
+            <app-error-message
+              [control]="courseForm.get('author')"
+              [fieldName]="'author'"
+            ></app-error-message>
           </div>
 
           <!-- Price -->
@@ -70,11 +91,22 @@
               class="form-control"
               id="coursePrice"
               placeholder="Enter course price"
+              formControlName="price"
             />
+            <app-error-message
+              [control]="courseForm.get('price')"
+              [fieldName]="'price'"
+            ></app-error-message>
           </div>
 
           <!-- Submit -->
-          <button type="submit" class="btn btn-primary">Create Course</button>
+          <button
+            [disabled]="courseForm.invalid"
+            type="submit"
+            class="btn btn-primary"
+          >
+            {{ editMode ? "Edit Course" : "Create Course" }}
+          </button>
         </form>
       </div>
     </div>
