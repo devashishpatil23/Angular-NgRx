@@ -1,10 +1,27 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
-import { CounterComponent } from './components/counter/counter.component';
-import { CoursesComponent } from './components/courses/courses.component';
 
 export const routes: Routes = [
   { path: 'home', component: HomeComponent },
-  { path: 'counter', component: CounterComponent },
-  { path: 'courses', component: CoursesComponent },
+  {
+    path: 'counter',
+    loadComponent: () =>
+      import('./components/counter/counter.component').then(
+        (m) => m.CounterComponent
+      ),
+  },
+  {
+    path: 'courses',
+    loadComponent: () =>
+      import('./components/courses/courses.component').then(
+        (m) => m.CoursesComponent
+      ),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./components/login/login.component').then(
+        (m) => m.LoginComponent
+      ),
+  },
 ];

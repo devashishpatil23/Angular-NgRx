@@ -8,20 +8,20 @@ export const setEditMode = createAction(
 );
 
 export const createCourse = createAction(
-  'createCourse',
+  '[course] create course',
   props<{ course: ICourse }>()
 );
 
 export const setSeletedCourse = createAction(
-  'setSeletedCourse',
+  '[course] set seleted Course',
   props<{ course: ICourse | null }>()
 );
 export const updateCourse = createAction(
-  'updateCourse',
+  '[courses]  update course',
   props<{ course: ICourse }>() 
 );
 
 export const deleteCourse = createAction(
-  'deleteCourse',
+  '[courses] delete course',
   props<{ id?: number }>()
 );

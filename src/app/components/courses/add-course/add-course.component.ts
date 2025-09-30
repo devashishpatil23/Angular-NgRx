@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/app.state';
 import {
@@ -17,6 +17,7 @@ import {
 import { ErrorMessageComponent } from '../../../shared/components/error-message/error-message.component';
 import { getEditMode, getSelctedCourse } from '../state/courses.selector';
 import { ICourse } from '../../../models/courses.model';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-add-course',
@@ -30,18 +31,25 @@ export class AddCourseComponent implements OnInit {
   fb = inject(FormBuilder);
   editMode: boolean = false;
   selectedCourse: ICourse | null = null;
+  destroyRef = inject(DestroyRef);
   ngOnInit(): void {
-    this.store.select(getEditMode).subscribe((value) => {
-      this.editMode = value;
-    });
+    this.store
+      .select(getEditMode)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value) => {
+        this.editMode = value;
+      });
     this.initializeForm();
     this.getCourseToEdit();
   }
 
   getCourseToEdit() {
-    this.store.select(getSelctedCourse).subscribe((course) => {
-      this.selectedCourse = course;
-    });
+    this.store
+      .select(getSelctedCourse)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((course) => {
+        this.selectedCourse = course;
+      });
     if (this.editMode && this.selectedCourse) {
       this.courseForm.patchValue(this.selectedCourse);
     }

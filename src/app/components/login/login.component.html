@@ -1,0 +1,84 @@
+<div class="container-fluid d-flex flex-column align-items-center min-vh-100">
+  <div class="col-12 col-md-6 col-lg-4 mt-3 pt-4 mt-5">
+    <div class="card shadow-lg bg-light border-0 rounded">
+      <div class="card-body p-4 p-md-5">
+        <!-- Heading -->
+        <h2 class="text-center mb-4">
+          {{ (loginMode$ | async) ? "Login" : "Sign Up" }}
+        </h2>
+
+        <form [formGroup]="loginForm" >
+          <!-- Email Input -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="Enter your email"
+              formControlName="email"
+              [ngClass]="{
+                'is-invalid': email.invalid && (email.dirty || email.touched)
+              }"
+            />
+            <div class="invalid-feedback" *ngIf="email.errors?.['required']">
+              Email is required.
+            </div>
+            <div class="invalid-feedback" *ngIf="email.errors?.['email']">
+              Please enter a valid email.
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              placeholder="Enter your password"
+              formControlName="password"
+              [ngClass]="{
+                'is-invalid': password.invalid && (password.dirty || password.touched)
+              }"
+            />
+            <div class="invalid-feedback" *ngIf="password.errors?.['required']">
+              Password is required.
+            </div>
+            <div
+              class="invalid-feedback"
+              *ngIf="password.errors?.['minlength']"
+            >
+              Password must be at least 6 characters.
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-flex justify-content-center mb-3">
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="loginForm.invalid"
+            >
+              {{ (loginMode$ | async) ? "Login" : "Sign Up" }}
+            </button>
+          </div>
+
+          <!-- Switch Mode Link -->
+          <div class="text-center">
+            <p class="mb-0">
+              {{
+                (loginMode$ | async)
+                  ? "Don’t have an account?"
+                  : "Already have an account?"
+              }}
+              <a class="btn btn-link p-0" (click)="toggleAuthMode()">
+                {{ (loginMode$ | async) ? "Sign Up" : "Login" }}
+              </a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
